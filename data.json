@@ -1,0 +1,200 @@
+{
+ "domain": "www.zetasol.jp",
+ "checked_at": "2026-12-01T12:38:05+00:00",
+ "items": [
+  {
+   "cat": "基本",
+   "name": "HTTPS 応答",
+   "status": "200",
+   "detail": "https://www.zetasol.jp/ が 200 を返しました",
+   "level": "ok"
+  },
+  {
+   "cat": "証明書",
+   "name": "TLS証明書の残り日数",
+   "status": "50日",
+   "detail": "発行元 Google Trust Services",
+   "level": "ok"
+  },
+  {
+   "cat": "セキュリティヘッダ",
+   "name": "HSTS",
+   "status": "あり",
+   "detail": "max-age=31536000; includeSubDomains; preload",
+   "level": "ok"
+  },
+  {
+   "cat": "セキュリティヘッダ",
+   "name": "CSP",
+   "status": "あり",
+   "detail": "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; ",
+   "level": "ok"
+  },
+  {
+   "cat": "セキュリティヘッダ",
+   "name": "X-Content-Type-Options",
+   "status": "あり",
+   "detail": "nosniff",
+   "level": "ok"
+  },
+  {
+   "cat": "セキュリティヘッダ",
+   "name": "X-Frame-Options",
+   "status": "あり",
+   "detail": "DENY",
+   "level": "ok"
+  },
+  {
+   "cat": "セキュリティヘッダ",
+   "name": "Referrer-Policy",
+   "status": "あり",
+   "detail": "strict-origin-when-cross-origin",
+   "level": "ok"
+  },
+  {
+   "cat": "セキュリティヘッダ",
+   "name": "Permissions-Policy",
+   "status": "あり",
+   "detail": "camera=(), geolocation=(), microphone=(), payment=()",
+   "level": "ok"
+  },
+  {
+   "cat": "メール",
+   "name": "SPF（zetasol.jp）",
+   "status": "あり",
+   "detail": "v=spf1 include:_spf.google.com ~all",
+   "level": "ok"
+  },
+  {
+   "cat": "メール",
+   "name": "DMARC（zetasol.jp）",
+   "status": "あり",
+   "detail": "v=DMARC1; p=reject; sp=reject; rua=mailto:info@zetasol.jp",
+   "level": "ok"
+  },
+  {
+   "cat": "メール",
+   "name": "MX",
+   "status": "1件",
+   "detail": "1 SMTP.GOOGLE.COM.",
+   "level": "ok"
+  },
+  {
+   "cat": "露出ファイル",
+   "name": "設定・バックアップの露出",
+   "status": "0件",
+   "detail": "代表的な 8 パスはすべて非公開",
+   "level": "ok"
+  },
+  {
+   "cat": "基本",
+   "name": "HTTP→HTTPS 転送",
+   "status": "200",
+   "detail": "転送先が読めません",
+   "level": "warn"
+  },
+  {
+   "cat": "DNS",
+   "name": "CAA（証明書発行の制限）",
+   "status": "11件",
+   "detail": "0 issue \"letsencrypt.org\" / 0 issue \"pki.goog; cansignhttpexchanges=yes\" / 0 issue \"comodoca.com\" / ",
+   "level": "ok"
+  },
+  {
+   "cat": "基本",
+   "name": "security.txt",
+   "status": "200",
+   "detail": "連絡先の公開",
+   "level": "ok"
+  },
+  {
+   "cat": "クロール",
+   "name": "robots.txt",
+   "status": "200",
+   "detail": "sitemap 参照 あり",
+   "level": "ok"
+  },
+  {
+   "cat": "公開ページ",
+   "name": "sitemap のURL数",
+   "status": "26",
+   "detail": "上位 12 を確認",
+   "level": "ok"
+  },
+  {
+   "cat": "公開ページ",
+   "name": "全URLの応答",
+   "status": "異常 0件",
+   "detail": "sitemap 26件中 26件が200",
+   "level": "ok"
+  }
+ ],
+ "pages": [
+  {
+   "url": "/",
+   "status": 200,
+   "bytes": 4000
+  },
+  {
+   "url": "/about",
+   "status": 200,
+   "bytes": 4000
+  },
+  {
+   "url": "/courses",
+   "status": 200,
+   "bytes": 4000
+  },
+  {
+   "url": "/courses/core",
+   "status": 200,
+   "bytes": 4000
+  },
+  {
+   "url": "/courses/architect",
+   "status": 200,
+   "bytes": 4000
+  },
+  {
+   "url": "/courses/expert",
+   "status": 200,
+   "bytes": 4000
+  },
+  {
+   "url": "/courses/strategist",
+   "status": 200,
+   "bytes": 4000
+  },
+  {
+   "url": "/contact",
+   "status": 200,
+   "bytes": 4000
+  },
+  {
+   "url": "/company",
+   "status": 200,
+   "bytes": 4000
+  },
+  {
+   "url": "/privacy",
+   "status": 200,
+   "bytes": 4000
+  },
+  {
+   "url": "/terms",
+   "status": 200,
+   "bytes": 4000
+  },
+  {
+   "url": "/tokushoho",
+   "status": 200,
+   "bytes": 4000
+  }
+ ],
+ "summary": {
+  "total": 18,
+  "ok": 17,
+  "warn": 1,
+  "ng": 0
+ }
+}

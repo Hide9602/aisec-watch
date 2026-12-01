@@ -1,0 +1,19 @@
+name: scan
+on:
+  schedule:
+    - cron: "0 21 * * *"   # 06:00 JST
+  workflow_dispatch:
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python scan.py www.zetasol.jp
+      - run: |
+          git config user.name "aisec-bot"
+          git config user.email "info@zetasol.jp"
+          git add data.json
+          git diff --cached --quiet || git commit -m "scan: $(date -u +%FT%TZ)"
+          git push
