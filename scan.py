@@ -30,11 +30,11 @@ RULES = {
 }
 
 
-def req(url, method="GET", timeout=12):
+def req(url, method="GET", timeout=12, cap=20000):
     r = urllib.request.Request(url, method=method, headers={"User-Agent": UA})
     try:
         with urllib.request.urlopen(r, timeout=timeout) as res:
-            return res.status, dict(res.headers), res.read(20000)
+            return res.status, dict(res.headers), res.read(cap)
     except urllib.error.HTTPError as e:
         return e.code, dict(e.headers), b""
     except Exception as e:
@@ -153,8 +153,15 @@ def scan(domain):
 
     pages = []
     for u in urls[:15]:
-        c, _, b = req(u)
-        pages.append({"url": u.replace(base, ""), "status": c, "bytes": len(b)})
+        c, h, b = req(u, cap=2_000_000)
+        size = 0
+        for k, v in h.items():
+            if k.lower() == "content-length":
+                try:
+                    size = int(v)
+                except Exception:
+                    size = 0
+        pages.append({"url": u.replace(base, ""), "status": c, "bytes": size or len(b)})
     bad = [p for p in pages if p["status"] != 200]
     add("pages", "公開ページ", "公開URLの応答", "異常 %d件" % len(bad),
         ("sitemap %d件中 %d件が200" % (len(urls), len(urls) - len(bad))) if urls else "sitemap未検出",

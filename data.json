@@ -1,6 +1,6 @@
 {
  "domain": "www.zetasol.jp",
- "checked_at": "2026-12-01T12:43:58+00:00",
+ "checked_at": "2026-12-01T12:45:28+00:00",
  "score": 100,
  "grade": "A+",
  "summary": {
@@ -48,7 +48,7 @@
   "new": [],
   "fixed": [],
   "same_ng": [],
-  "delta": null
+  "delta": 0
  },
  "items": [
   {
@@ -176,7 +176,7 @@
    "cat": "DNS",
    "name": "CAA（証明書発行の制限）",
    "status": "11件",
-   "detail": "0 issue \"comodoca.com\" / 0 issuewild \"pki.goog; cansignhttpexchanges=yes\" / 0 issuewild \"ssl.com\" / ",
+   "detail": "0 issuewild \"ssl.com\" / 0 issue \"digicert.com; cansignhttpexchanges=yes\" / 0 issuewild \"letsencrypt.",
    "level": "ok",
    "why": "任意の認証局が証明書を発行できます",
    "fix": ""
@@ -236,77 +236,77 @@
   {
    "url": "/",
    "status": 200,
-   "bytes": 20000
+   "bytes": 76368
   },
   {
    "url": "/about",
    "status": 200,
-   "bytes": 20000
+   "bytes": 37112
   },
   {
    "url": "/courses",
    "status": 200,
-   "bytes": 20000
+   "bytes": 50707
   },
   {
    "url": "/courses/core",
    "status": 200,
-   "bytes": 20000
+   "bytes": 36193
   },
   {
    "url": "/courses/architect",
    "status": 200,
-   "bytes": 20000
+   "bytes": 35952
   },
   {
    "url": "/courses/expert",
    "status": 200,
-   "bytes": 20000
+   "bytes": 37524
   },
   {
    "url": "/courses/strategist",
    "status": 200,
-   "bytes": 20000
+   "bytes": 35067
   },
   {
    "url": "/contact",
    "status": 200,
-   "bytes": 20000
+   "bytes": 48307
   },
   {
    "url": "/company",
    "status": 200,
-   "bytes": 20000
+   "bytes": 27639
   },
   {
    "url": "/privacy",
    "status": 200,
-   "bytes": 20000
+   "bytes": 31767
   },
   {
    "url": "/terms",
    "status": 200,
-   "bytes": 20000
+   "bytes": 28827
   },
   {
    "url": "/tokushoho",
    "status": 200,
-   "bytes": 20000
+   "bytes": 34794
   },
   {
    "url": "/security-check",
    "status": 200,
-   "bytes": 20000
+   "bytes": 132072
   },
   {
    "url": "/security-check/sample-report",
    "status": 200,
-   "bytes": 20000
+   "bytes": 33933
   },
   {
    "url": "/security-check/criteria",
    "status": 200,
-   "bytes": 20000
+   "bytes": 28120
   }
  ]
 }
