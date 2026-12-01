@@ -1,200 +1,312 @@
 {
  "domain": "www.zetasol.jp",
- "checked_at": "2026-12-01T12:38:05+00:00",
+ "checked_at": "2026-12-01T12:43:58+00:00",
+ "score": 100,
+ "grade": "A+",
+ "summary": {
+  "total": 18,
+  "ok": 18,
+  "warn": 0,
+  "ng": 0,
+  "info": 0
+ },
+ "cats": [
+  {
+   "cat": "基本",
+   "score": 100
+  },
+  {
+   "cat": "証明書",
+   "score": 100
+  },
+  {
+   "cat": "セキュリティヘッダ",
+   "score": 100
+  },
+  {
+   "cat": "メール",
+   "score": 100
+  },
+  {
+   "cat": "DNS",
+   "score": 100
+  },
+  {
+   "cat": "露出ファイル",
+   "score": 100
+  },
+  {
+   "cat": "クロール",
+   "score": 100
+  },
+  {
+   "cat": "公開ページ",
+   "score": 100
+  }
+ ],
+ "diff": {
+  "new": [],
+  "fixed": [],
+  "same_ng": [],
+  "delta": null
+ },
  "items": [
   {
+   "key": "https",
    "cat": "基本",
    "name": "HTTPS 応答",
    "status": "200",
    "detail": "https://www.zetasol.jp/ が 200 を返しました",
-   "level": "ok"
+   "level": "ok",
+   "why": "暗号化なしの通信は盗聴・改ざんされます",
+   "fix": ""
   },
   {
+   "key": "redirect",
+   "cat": "基本",
+   "name": "HTTP→HTTPS 転送",
+   "status": "301",
+   "detail": "https://www.zetasol.jp/",
+   "level": "ok",
+   "why": "httpのまま来た利用者が暗号化されません",
+   "fix": ""
+  },
+  {
+   "key": "tls",
    "cat": "証明書",
    "name": "TLS証明書の残り日数",
    "status": "50日",
    "detail": "発行元 Google Trust Services",
-   "level": "ok"
+   "level": "ok",
+   "why": "証明書切れは警告画面になり信頼を失います",
+   "fix": ""
   },
   {
+   "key": "hsts",
    "cat": "セキュリティヘッダ",
    "name": "HSTS",
    "status": "あり",
    "detail": "max-age=31536000; includeSubDomains; preload",
-   "level": "ok"
+   "level": "ok",
+   "why": "最初のhttp接続が乗っ取られる余地が残ります",
+   "fix": ""
   },
   {
+   "key": "csp",
    "cat": "セキュリティヘッダ",
    "name": "CSP",
    "status": "あり",
-   "detail": "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; ",
-   "level": "ok"
+   "detail": "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-actio",
+   "level": "ok",
+   "why": "外部スクリプトの注入を止められません",
+   "fix": ""
   },
   {
+   "key": "xcto",
    "cat": "セキュリティヘッダ",
    "name": "X-Content-Type-Options",
    "status": "あり",
    "detail": "nosniff",
-   "level": "ok"
+   "level": "ok",
+   "why": "ブラウザが中身を誤解釈する余地があります",
+   "fix": ""
   },
   {
+   "key": "xfo",
    "cat": "セキュリティヘッダ",
    "name": "X-Frame-Options",
    "status": "あり",
    "detail": "DENY",
-   "level": "ok"
+   "level": "ok",
+   "why": "他サイトに埋め込まれクリックジャッキングされます",
+   "fix": ""
   },
   {
+   "key": "referrer",
    "cat": "セキュリティヘッダ",
    "name": "Referrer-Policy",
    "status": "あり",
    "detail": "strict-origin-when-cross-origin",
-   "level": "ok"
+   "level": "ok",
+   "why": "遷移先にURL（個人情報を含む場合あり）が漏れます",
+   "fix": ""
   },
   {
+   "key": "perms",
    "cat": "セキュリティヘッダ",
    "name": "Permissions-Policy",
    "status": "あり",
    "detail": "camera=(), geolocation=(), microphone=(), payment=()",
-   "level": "ok"
+   "level": "ok",
+   "why": "不要なAPI（カメラ等）を要求される余地があります",
+   "fix": ""
   },
   {
+   "key": "spf",
    "cat": "メール",
    "name": "SPF（zetasol.jp）",
    "status": "あり",
    "detail": "v=spf1 include:_spf.google.com ~all",
-   "level": "ok"
+   "level": "ok",
+   "why": "送信元詐称メールが通りやすくなります",
+   "fix": ""
   },
   {
+   "key": "dmarc",
    "cat": "メール",
    "name": "DMARC（zetasol.jp）",
    "status": "あり",
    "detail": "v=DMARC1; p=reject; sp=reject; rua=mailto:info@zetasol.jp",
-   "level": "ok"
+   "level": "ok",
+   "why": "なりすましメールを弾けません",
+   "fix": ""
   },
   {
+   "key": "mx",
    "cat": "メール",
    "name": "MX",
    "status": "1件",
    "detail": "1 SMTP.GOOGLE.COM.",
-   "level": "ok"
+   "level": "ok",
+   "why": "メール受信の構成が不明です",
+   "fix": ""
   },
   {
+   "key": "caa",
+   "cat": "DNS",
+   "name": "CAA（証明書発行の制限）",
+   "status": "11件",
+   "detail": "0 issue \"comodoca.com\" / 0 issuewild \"pki.goog; cansignhttpexchanges=yes\" / 0 issuewild \"ssl.com\" / ",
+   "level": "ok",
+   "why": "任意の認証局が証明書を発行できます",
+   "fix": ""
+  },
+  {
+   "key": "exposed",
    "cat": "露出ファイル",
    "name": "設定・バックアップの露出",
    "status": "0件",
    "detail": "代表的な 8 パスはすべて非公開",
-   "level": "ok"
+   "level": "ok",
+   "why": "設定ファイルやバックアップが誰でも取得できます",
+   "fix": ""
   },
   {
-   "cat": "基本",
-   "name": "HTTP→HTTPS 転送",
-   "status": "200",
-   "detail": "転送先が読めません",
-   "level": "warn"
-  },
-  {
-   "cat": "DNS",
-   "name": "CAA（証明書発行の制限）",
-   "status": "11件",
-   "detail": "0 issue \"letsencrypt.org\" / 0 issue \"pki.goog; cansignhttpexchanges=yes\" / 0 issue \"comodoca.com\" / ",
-   "level": "ok"
-  },
-  {
+   "key": "sectxt",
    "cat": "基本",
    "name": "security.txt",
    "status": "200",
    "detail": "連絡先の公開",
-   "level": "ok"
+   "level": "ok",
+   "why": "脆弱性の連絡先が分からず報告が遅れます",
+   "fix": ""
   },
   {
+   "key": "robots",
    "cat": "クロール",
    "name": "robots.txt",
    "status": "200",
    "detail": "sitemap 参照 あり",
-   "level": "ok"
+   "level": "ok",
+   "why": "クロール制御が不明です",
+   "fix": ""
   },
   {
-   "cat": "公開ページ",
+   "key": "sitemap",
+   "cat": "クロール",
    "name": "sitemap のURL数",
-   "status": "26",
-   "detail": "上位 12 を確認",
-   "level": "ok"
+   "status": "38",
+   "detail": "sitemapから38件を確認",
+   "level": "ok",
+   "why": "検索エンジンへのURL提示ができていません",
+   "fix": ""
   },
   {
+   "key": "pages",
    "cat": "公開ページ",
-   "name": "全URLの応答",
+   "name": "公開URLの応答",
    "status": "異常 0件",
-   "detail": "sitemap 26件中 26件が200",
-   "level": "ok"
+   "detail": "sitemap 38件中 38件が200",
+   "level": "ok",
+   "why": "公開ページの一部が開けない状態です",
+   "fix": ""
   }
  ],
  "pages": [
   {
    "url": "/",
    "status": 200,
-   "bytes": 4000
+   "bytes": 20000
   },
   {
    "url": "/about",
    "status": 200,
-   "bytes": 4000
+   "bytes": 20000
   },
   {
    "url": "/courses",
    "status": 200,
-   "bytes": 4000
+   "bytes": 20000
   },
   {
    "url": "/courses/core",
    "status": 200,
-   "bytes": 4000
+   "bytes": 20000
   },
   {
    "url": "/courses/architect",
    "status": 200,
-   "bytes": 4000
+   "bytes": 20000
   },
   {
    "url": "/courses/expert",
    "status": 200,
-   "bytes": 4000
+   "bytes": 20000
   },
   {
    "url": "/courses/strategist",
    "status": 200,
-   "bytes": 4000
+   "bytes": 20000
   },
   {
    "url": "/contact",
    "status": 200,
-   "bytes": 4000
+   "bytes": 20000
   },
   {
    "url": "/company",
    "status": 200,
-   "bytes": 4000
+   "bytes": 20000
   },
   {
    "url": "/privacy",
    "status": 200,
-   "bytes": 4000
+   "bytes": 20000
   },
   {
    "url": "/terms",
    "status": 200,
-   "bytes": 4000
+   "bytes": 20000
   },
   {
    "url": "/tokushoho",
    "status": 200,
-   "bytes": 4000
+   "bytes": 20000
+  },
+  {
+   "url": "/security-check",
+   "status": 200,
+   "bytes": 20000
+  },
+  {
+   "url": "/security-check/sample-report",
+   "status": 200,
+   "bytes": 20000
+  },
+  {
+   "url": "/security-check/criteria",
+   "status": 200,
+   "bytes": 20000
   }
- ],
- "summary": {
-  "total": 18,
-  "ok": 17,
-  "warn": 1,
-  "ng": 0
- }
+ ]
 }
